@@ -105,6 +105,25 @@ std::vector<TrackedFeature> FeatureTracker::track(
         cv::Size(cfg_.klt_window, cfg_.klt_window), cfg_.klt_pyramid_levels);
   }
 
+  if (cfg_.enable_fb_check && !next_pts.empty()) {
+    std::vector<cv::Point2f> back_pts = prev_pts_;
+    std::vector<uchar> back_status;
+    std::vector<float> back_err;
+    cv::calcOpticalFlowPyrLK(
+        gray_u8, prev_gray_, next_pts, back_pts, back_status, back_err,
+        cv::Size(cfg_.klt_window, cfg_.klt_window), cfg_.klt_pyramid_levels,
+        cv::TermCriteria(cv::TermCriteria::COUNT + cv::TermCriteria::EPS, 30, 0.01),
+        cv::OPTFLOW_USE_INITIAL_FLOW);
+    const double thr2 = cfg_.fb_check_threshold * cfg_.fb_check_threshold;
+    for (size_t i = 0; i < next_pts.size(); ++i) {
+      if (!status[i]) continue;
+      if (!back_status[i]) { status[i] = 0; continue; }
+      const float dx = back_pts[i].x - prev_pts_[i].x;
+      const float dy = back_pts[i].y - prev_pts_[i].y;
+      if (static_cast<double>(dx * dx + dy * dy) > thr2) status[i] = 0;
+    }
+  }
+
   for (size_t i = 0; i < next_pts.size(); ++i) {
     if (status[i] && (next_pts[i].x < 1 || next_pts[i].y < 1 ||
                       next_pts[i].x >= gray_u8.cols - 1 ||
