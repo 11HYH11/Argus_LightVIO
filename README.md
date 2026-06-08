@@ -92,8 +92,8 @@ timeshift_cam_imu: -0.0377
 
 filter:
   max_clones: 15
-  pixel_noise_norm: 0.0018             # σ on the normalized image plane
-  min_obs_for_update: 4
+  pixel_noise_norm: 0.005             # σ on the normalized image plane
+  min_obs_for_update: 5
 
 gravity: [0.0, 0.0, -9.81]
 ```
