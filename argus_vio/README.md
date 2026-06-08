@@ -1,6 +1,6 @@
-# Argus VIO
+# Argus VIO - test version 3
 
-A lightweight, **tightly-coupled monocular MSCKF** (Multi-State Constraint Kalman Filter) Visual–Inertial Odometry node for **ROS 2 Humble on Ubuntu 22.04**.
+A lightweight Visual–Inertial Odometry node for **ROS 2 Humble on Ubuntu 22.04**.
 
 - Subscribes to `/cam/image_raw` (`sensor_msgs/Image`, monocular) and `/imu` (`sensor_msgs/Imu`)
 - Publishes `/vio/odometry` (`nav_msgs/Odometry`, full 6×6 covariance, frames: `global → imu`)
@@ -28,13 +28,6 @@ Image ───────► KLT optical flow (Shi-Tomasi corners + pyramidal 
                   │
                   ▼
        χ² gating → Joseph-form EKF update → marginalize oldest clone
-```
-
-Error-state vector (size `15 + 6·N_clones`):
-
-```
-[ δθ_imu | δp_imu | δv_imu | δb_g | δb_a | δθ_c1 | δp_c1 | … | δθ_cN | δp_cN ]
-    3        3        3       3      3       3       3            3       3
 ```
 
 ---
@@ -104,8 +97,6 @@ filter:
 
 gravity: [0.0, 0.0, -9.81]
 ```
-
-**Converting Kalibr extrinsics**: Kalibr's `T_cam_imu` is the IMU→camera transform; Argus wants the camera pose expressed in the IMU frame (`q_ic`, `p_ic`). Invert it once and paste the result into the YAML:
 
 ```python
 import numpy as np
@@ -234,12 +225,9 @@ Run `ros2 topic echo /imu` and check `linear_acceleration.z` while stationary �
 
 ## 8. Limitations
 
-- **Monocular only** — scale comes entirely from the IMU; pure-rotation scenes are unobservable for scale
 - **No loop closure** — pure odometry, drift accumulates over long runs
 - **No online extrinsic / time-offset estimation** — both must be calibrated offline (Kalibr recommended)
-- **No First-Estimates Jacobians (FEJ)** — long-term consistency degrades after ~10 minutes
 - **Initialization requires standstill** — moving-start is not supported
-- Best suited for moderate-dynamics use cases (handheld, AGVs, low-speed UAVs). For high-dynamics automotive workloads, use OpenVINS / VINS-Fusion instead.
 
 ---
 
