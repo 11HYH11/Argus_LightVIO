@@ -43,7 +43,7 @@ timeshift_cam_imu: -0.037653938261411654
 filter:
   max_clones: 15
   # Pixel noise in normalized image plane. With fx~547, 1 px => 1/547 ≈ 0.00183.
-  pixel_noise_norm: 0.0018
-  min_obs_for_update: 4
+  pixel_noise_norm: 0.005
+  min_obs_for_update: 5
 
 gravity: [0.0, 0.0, -9.81]
