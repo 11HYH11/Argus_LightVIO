@@ -14,6 +14,8 @@ struct TrackerConfig {
   int klt_window{21};
   int klt_pyramid_levels{3};
   double ransac_thresh_norm{0.003};
+  bool enable_fb_check{true};
+  double fb_check_threshold{0.5};
 };
 
 struct TrackedFeature {

@@ -16,8 +16,6 @@ camera:
                -0.6925712514060952, 0.7187473152347991, 0.0]
 
 # IMU noise — REPLACE with your own allan_variance_ros / datasheet values.
-# These are conservative MEMS defaults; if your IMU is e.g. an Xsens MTi or
-# BMI088, plug in its real numbers and the filter will converge much faster.
 imu:
   gyro_noise: 1.7e-4
   accel_noise: 2.0e-3
@@ -25,8 +23,6 @@ imu:
   accel_bias_walk: 3.0e-3
 
 # Extrinsic — derived from Kalibr's T_cam_imu by inverting:
-#   T_imu_cam = inv(T_cam_imu)   (i.e. camera pose expressed in IMU frame)
-# q_ic (Hamilton, w x y z) and p_ic (meters).
 extrinsic:
   q_ic: [0.005236384449639653,
          0.000549354654845824,
