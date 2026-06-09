@@ -83,7 +83,6 @@ imu:
 extrinsic:
   # Camera pose expressed in the IMU/body frame.
   # Hamilton quaternion (w, x, y, z) and translation (meters).
-  # If you have Kalibr's T_cam_imu, invert it: T_imu_cam = inv(T_cam_imu).
   q_ic: [0.005, 0.0005, 0.9999, -0.0126]
   p_ic: [0.0306, -0.0033, -0.0110]
 
