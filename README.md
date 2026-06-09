@@ -4,7 +4,6 @@ A lightweight Visual–Inertial Odometry node for **ROS 2 Humble on Ubuntu 22.04
 
 - Subscribes to `/cam/image_raw` (`sensor_msgs/Image`, monocular) and `/imu` (`sensor_msgs/Imu`)
 - Publishes `/vio/odometry` (`nav_msgs/Odometry`, full 6×6 covariance, frames: `global → imu`)
-- Depends only on **Eigen3 + OpenCV4 + yaml-cpp**, ~1.7 k LoC of C++17 — no Ceres / GTSAM / g2o
 - Supports both fisheye (equidistant / KB4) and radial-tangential distortion models
 - Consumes Kalibr's `T_cam_imu` extrinsic and `timeshift_cam_imu` time offset directly
 
